@@ -1,9 +1,9 @@
-fastapi
+fastapi 
 uvicorn
-numpy
-librosa
-soundfile
-tensorflow
+numpy==1.26.4
+librosa==0.10.1
+soundfile==0.12.1
+tensorflow==2.15.0
 reportlab
 matplotlib
 qrcode[pil]

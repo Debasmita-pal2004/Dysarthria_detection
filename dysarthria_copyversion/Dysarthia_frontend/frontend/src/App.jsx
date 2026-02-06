@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useNavigate, Link, Navigate } f
 import axios from "axios";
 import "./App.css";
 
-const API_URL = "https://dysarthria-detection-webapp-8el4.onrender.com";
+const API_URL = "https://dysarthria-backend.onrender.com";
 
 // ======================== Navbar ========================
 function Navbar({ isLoggedIn }) {
