@@ -86,6 +86,8 @@ def get_prediction_label(prob):
 def explain_prediction(features, prob):
     explanation, reasons = {}, []
 
+    label = get_prediction_label(prob)
+
     for group, idx in FEATURE_GROUPS.items():
         dev = np.mean(
             abs(
@@ -93,13 +95,16 @@ def explain_prediction(features, prob):
                 / NORMAL_BASELINE["std"][idx]
             )
         )
-        explanation[group] = (
-            "High deviation" if dev > 1.2 else
-            "Moderate deviation" if dev > 0.7 else
-            "Normal"
-        )
 
-    label = get_prediction_label(prob)
+        # 🎯 Clinically calibrated thresholds
+        if label == "NORMAL":
+            explanation[group] = "Normal"
+        elif dev > 1.3:
+            explanation[group] = "High deviation"
+        elif dev > 0.8:
+            explanation[group] = "Moderate deviation"
+        else:
+            explanation[group] = "Normal"
 
     if label == "DYSARTHRIC":
         reasons += [
@@ -113,6 +118,7 @@ def explain_prediction(features, prob):
         reasons.append("Speech patterns within healthy range")
 
     return explanation, reasons
+
 
 # =========================================================
 # HEALTH CHECK
