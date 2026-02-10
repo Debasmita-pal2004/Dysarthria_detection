@@ -1,7 +1,4 @@
-# =========================================================
-# DYSARTHRIA DETECTION - FINAL STABLE IMPLEMENTATION
-# TORGO + Personal / Indian Normal Voices
-# =========================================================
+
 
 import os
 import numpy as np
@@ -13,6 +10,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.utils.class_weight import compute_class_weight
 from tensorflow.keras import layers, Model
 import kagglehub
+from sklearn.metrics import confusion_matrix, classification_report, accuracy_score
+import seaborn as sns
+import matplotlib.pyplot as plt
+
 
 # =========================================================
 # GLOBAL PATH
@@ -202,6 +203,30 @@ np.savez(
 )
 
 print("✅ normal_baseline.npz saved")
+# =========================================================
+# STEP 8.5: MODEL EVALUATION (CONFUSION MATRIX + ACCURACY)
+# =========================================================
+
+y_pred_probs = model.predict(X_test)
+y_pred = (y_pred_probs > 0.5).astype(int).ravel()
+
+acc = accuracy_score(y_test, y_pred)
+print("\n✅ Test Accuracy:", round(acc * 100, 2), "%\n")
+
+print("📊 Classification Report:\n")
+print(classification_report(y_test, y_pred, target_names=["Normal", "Dysarthric"]))
+
+cm = confusion_matrix(y_test, y_pred)
+
+plt.figure(figsize=(5,4))
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
+            xticklabels=["Normal", "Dysarthric"],
+            yticklabels=["Normal", "Dysarthric"])
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix - Dysarthria Detection")
+plt.show()
+
 
 
 
